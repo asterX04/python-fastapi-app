@@ -70,8 +70,7 @@ jobs:
       - name: Appliquer l'infrastructure (Apply)
         run: terraform apply -auto-approve tfplan
 
-
-    k8s-deploy:
+  k8s-deploy:
     name: Kubernetes – Déploiement & Suivi
     needs: [terraform-infra, docker-build-push]
     runs-on: ubuntu-latest
