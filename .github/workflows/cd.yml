@@ -54,13 +54,13 @@ jobs:
         uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: 1.9.0
-      - name: Initialiser Terraform
-        run: terraform init
       - name: Configurer le kubeconfig
         run: |
           mkdir -p ~/.kube
           echo "${{ secrets.KUBECONFIG_CONTENT }}" > ~/.kube/config
           chmod 600 ~/.kube/config
+      - name: Initialiser Terraform
+        run: terraform init
       - name: Vérifier le formatage et la syntaxe
         run: |
           terraform fmt -check
