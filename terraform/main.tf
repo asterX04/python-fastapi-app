@@ -30,7 +30,7 @@ resource "kubernetes_config_map" "app_config" {
     namespace = var.namespace_name
   }
   data = {
-    APP_NAME    = "fastapi-starter"
+    APP_NAME    = "fastapi-asterX04"
     ENVIRONMENT = "production"
   }
 }
